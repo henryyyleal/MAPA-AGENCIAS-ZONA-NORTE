@@ -66,6 +66,149 @@ html, body{
   background:#fff!important;
 }
 
+
+/* ===== RESPONSIVE MÓVIL SIN ROMPER PC ===== */
+.mobile-toggle{
+  display:none;
+}
+
+@media (max-width: 768px){
+  .app{
+    display:block!important;
+    width:100vw!important;
+    height:100vh!important;
+  }
+
+  .viewer{
+    position:fixed!important;
+    inset:0!important;
+    width:100vw!important;
+    height:100vh!important;
+    z-index:1!important;
+    background:white!important;
+  }
+
+  #frame{
+    width:100vw!important;
+    height:100vh!important;
+    border:0!important;
+    display:block!important;
+  }
+
+  .sidebar{
+    position:fixed!important;
+    left:0!important;
+    right:0!important;
+    bottom:0!important;
+    top:auto!important;
+    width:100%!important;
+    height:210px!important;
+    z-index:9999!important;
+    padding:10px!important;
+    overflow-y:auto!important;
+    border-right:0!important;
+    border-top:2px solid rgba(255,0,0,.55)!important;
+    border-radius:18px 18px 0 0!important;
+    background:linear-gradient(180deg,rgba(24,0,0,.96),rgba(0,0,0,.98))!important;
+    box-shadow:0 -8px 24px rgba(255,0,0,.28)!important;
+    transform:translateY(152px)!important;
+    transition:transform .28s ease!important;
+  }
+
+  .sidebar.open{
+    transform:translateY(0)!important;
+  }
+
+  .brand{
+    margin-bottom:6px!important;
+  }
+
+  .brand img{
+    width:40px!important;
+  }
+
+  .brand-title h1{
+    font-size:14px!important;
+  }
+
+  .brand-title p{
+    font-size:10px!important;
+  }
+
+  .status{
+    display:none!important;
+  }
+
+  .stats{
+    display:none!important;
+  }
+
+  .zone-btn{
+    display:inline-block!important;
+    width:auto!important;
+    margin:3px!important;
+    padding:8px 10px!important;
+    font-size:11px!important;
+    border-radius:10px!important;
+  }
+
+  .agency-panel{
+    margin-top:6px!important;
+    padding:7px!important;
+  }
+
+  .agency-panel h3{
+    font-size:10px!important;
+    margin-bottom:5px!important;
+  }
+
+  .agency-grid{
+    display:flex!important;
+    overflow-x:auto!important;
+    gap:6px!important;
+    padding-bottom:5px!important;
+  }
+
+  .agency-btn{
+    flex:0 0 auto!important;
+    font-size:10px!important;
+    padding:7px 9px!important;
+    white-space:nowrap!important;
+  }
+
+  .controls{
+    display:flex!important;
+    gap:6px!important;
+    margin-top:6px!important;
+  }
+
+  .ctrl{
+    flex:1!important;
+    padding:8px!important;
+    font-size:11px!important;
+  }
+
+  .mobile-toggle{
+    display:block!important;
+    position:fixed!important;
+    left:50%!important;
+    bottom:12px!important;
+    transform:translateX(-50%)!important;
+    z-index:10000!important;
+    border:0!important;
+    background:linear-gradient(90deg,#b40000,#ff0000)!important;
+    color:white!important;
+    padding:10px 18px!important;
+    border-radius:999px!important;
+    font-weight:900!important;
+    box-shadow:0 0 16px rgba(255,0,0,.6)!important;
+  }
+
+  .mobile-toggle.open{
+    bottom:220px!important;
+  }
+}
+
 </style>
 </head>
 
@@ -124,6 +267,7 @@ html, body{
       <button class="ctrl" onclick="toggleMenuMobile()">☰ Móvil</button>
     </div>
   </aside>
+  <button class="mobile-toggle" id="btnMobilePanel" onclick="toggleMenuMobile()">☰ Menú</button>
 
   <main class="viewer">
     <iframe id="frame" title="Mapa zona" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
@@ -212,7 +356,14 @@ function modoCliente(){
 }
 
 function toggleMenuMobile(){
-  document.querySelector(".sidebar").classList.toggle("open");
+  const sb = document.querySelector(".sidebar");
+  const btn = document.getElementById("btnMobilePanel");
+  if(!sb) return;
+  sb.classList.toggle("open");
+  if(btn){
+    btn.classList.toggle("open", sb.classList.contains("open"));
+    btn.textContent = sb.classList.contains("open") ? "▼ Cerrar" : "☰ Menú";
+  }
 }
 
 setTimeout(()=>cargarZona("PETÉN"), 250);
